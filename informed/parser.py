@@ -5,7 +5,7 @@
 # project2
 # parser.py
 # purpose: reads and parses blocks problem file into problem data
-# assumption: weights are non-negative
+# assumption: weights are non-negative, blank lines between sections are fine, but blank lines in place of a stack wil trigger parsing error
 
 HEADERS = {
     "TABLE_SIZE",
@@ -56,8 +56,11 @@ def parse(input):
     with open(input, "r") as file:
         for line in file:
             if not line.strip():
-                raise ValueError("blank lines not allowed")
-
+                if section == "INITIAL" and len(initial_lines) < table_size:
+                    raise ValueError("blank line in INITIAL section, empty stacks must be '-'")
+                if section == "GOAL" and len(goal_lines) < table_size:
+                    raise ValueError("blank line in GOAL section, empty stacks must be '-'")
+                continue
             line = line.strip()
             tuple_data = line.split()
             header = tuple_data[0]
