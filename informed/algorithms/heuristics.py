@@ -42,3 +42,22 @@ def naive_heuristic(state, problem_data):
             if(stack_index, height) != targets[block]:
                 total += weights[block]
     return total
+
+# Function Name: custom_heuristic
+# Description:   Sums the weights of blocks that must move at least once
+# Parameters:    state - tuple of stacks
+#                problem_data - dict returned by parse
+# Return Value:  estimated cost to the goal
+def custom_heuristic(state, problem_data):
+    targets = goal_positions(problem_data["goal"])
+    weights = problem_data["weights"]
+
+    total = 0
+    for stack_index, stack in enumerate(state):
+        #goes bottom to top
+        correct = True
+        for height, block in enumerate(stack):
+            correct = correct and (stack_index, height) == targets[block]
+            if not correct:
+                total += weights[block]
+    return total

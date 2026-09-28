@@ -10,7 +10,7 @@
 import sys
 from parser import parse
 from algorithms.astar import astar
-from algorithms.heuristics import zero_heuristic, naive_heuristic
+from algorithms.heuristics import zero_heuristic, naive_heuristic, custom_heuristic
 import csv
 
 
@@ -43,7 +43,8 @@ if algorithm == "ucs":
     result = astar(problem_data, zero_heuristic)
 elif algorithm == "astar-naive":
     result = astar(problem_data, naive_heuristic)
-
+elif algorithm == "astar-custom":
+    result = astar(problem_data, custom_heuristic)
 
 #writes actions to output_file
 with open(output_file, "w") as output:
