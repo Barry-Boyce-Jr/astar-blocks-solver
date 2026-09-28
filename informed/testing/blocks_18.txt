@@ -1,0 +1,25 @@
+TABLE_SIZE 5
+MAX_HEIGHT 4
+
+WEIGHTS
+A 2
+B 6
+C 8
+D 1
+E 4
+F 19
+G 18
+
+INITIAL
+-
+B
+G A
+C E F
+D
+
+GOAL
+F D
+C
+G E
+A
+B
